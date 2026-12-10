@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>My Tasks</h2><a class="btn btn-primary" href="{% url 'task_create' %}">+ Add Task</a></div>
+<form class="card card-body mb-3" method="get"><div class="row g-2">
+<div class="col-md-5"><input class="form-control" name="search" value="{{ search }}" placeholder="Search tasks"></div>
+<div class="col-md-3"><select class="form-select" name="status"><option value="">All statuses</option><option {% if selected_status == "Pending" %}selected{% endif %}>Pending</option><option {% if selected_status == "In Progress" %}selected{% endif %}>In Progress</option><option {% if selected_status == "Completed" %}selected{% endif %}>Completed</option></select></div>
+<div class="col-md-2"><select class="form-select" name="priority"><option value="">All priorities</option><option {% if selected_priority == "High" %}selected{% endif %}>High</option><option {% if selected_priority == "Medium" %}selected{% endif %}>Medium</option><option {% if selected_priority == "Low" %}selected{% endif %}>Low</option></select></div>
+<div class="col-md-2 d-grid"><button class="btn btn-secondary">Filter</button></div></div></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle"><thead><tr><th>Task</th><th>Status</th><th>Priority</th><th>Due date</th><th>Actions</th></tr></thead><tbody>
+{% for task in tasks %}<tr><td><strong>{{ task.title }}</strong><br><small class="text-muted">{{ task.description|truncatechars:90 }}</small></td><td>{{ task.status }}</td><td>{{ task.priority }}</td><td>{{ task.due_date|default:"—" }}</td><td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'task_update' task.pk %}">Edit</a> <a class="btn btn-sm btn-outline-danger" href="{% url 'task_delete' task.pk %}">Delete</a></td></tr>
+{% empty %}<tr><td colspan="5" class="text-center p-4">No tasks found. Add your first task.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
